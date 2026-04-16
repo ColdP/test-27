@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>你是哪一首 DECO*27 的歌曲</title>
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+    
+    <!-- html2canvas for 4K Image Generation -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <style>
+        /* Material 3 Expressive CSS Variables */
+        :root {
+            /* Light Theme (Miku Blue-Green #39C5BB base) */
+            --md-sys-color-primary: #39C5BB;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #C3F4EF;
+            --md-sys-color-on-primary-container: #00201E;
+            --md-sys-color-secondary-container: #CCE8E5;
+            --md-sys-color-on-secondary-container: #051F1D;
+            --md-sys-color-background: #F4FBFA;
+            --md-sys-color-on-background: #161D1C;
+            --md-sys-color-surface: #F4FBFA;
+            --md-sys-color-on-surface: #161D1C;
+            --md-sys-color-surface-variant: #DBE5E3;
+            --md-sys-color-on-surface-variant: #3F4948;
+            --md-sys-color-outline: #6F7978;
+            
+            /* Fallback RGBA values for html2canvas compatibility */
+            --md-sys-color-background-alpha: rgba(244, 251, 250, 0.85);
+            --md-sys-color-background-half: rgba(244, 251, 250, 0.5);
+            --md-sys-color-surface-variant-alpha: rgba(219, 229, 227, 0.6);
+            --md-sys-color-outline-alpha: rgba(111, 121, 120, 0.3);
+
+            --md-sys-elevation-1: 0px 1px 3px 1px rgba(0,0,0,0.1), 0px 1px 2px 0px rgba(0,0,0,0.06);
+            --md-sys-elevation-3: 0px 4px 8px 3px rgba(0,0,0,0.1), 0px 1px 3px 0px rgba(0,0,0,0.06);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --md-sys-color-primary: #59D6CC;
+            --md-sys-color-on-primary: #003734;
+            --md-sys-color-primary-container: #00504B;
+            --md-sys-color-on-primary-container: #79F3E8;
+            --md-sys-color-secondary-container: #334B49;
+            --md-sys-color-on-secondary-container: #CCE8E5;
+            --md-sys-color-background: #0E1514;
+            --md-sys-color-on-background: #DEE4E3;
+            --md-sys-color-surface: #0E1514;
+            --md-sys-color-on-surface: #DEE4E3;
+            --md-sys-color-surface-variant: #3F4948;
+            --md-sys-color-on-surface-variant: #BEC9C7;
+            --md-sys-color-outline: #899392;
+            
+            /* Fallback RGBA values for html2canvas compatibility */
+            --md-sys-color-background-alpha: rgba(14, 21, 20, 0.85);
+            --md-sys-color-background-half: rgba(14, 21, 20, 0.5);
+            --md-sys-color-surface-variant-alpha: rgba(63, 73, 72, 0.6);
+            --md-sys-color-outline-alpha: rgba(137, 147, 146, 0.3);
+
+            --md-sys-elevation-1: 0px 1px 3px 1px rgba(0,0,0,0.3), 0px 1px 2px 0px rgba(0,0,0,0.2);
+            --md-sys-elevation-3: 0px 4px 8px 3px rgba(0,0,0,0.3), 0px 1px 3px 0px rgba(0,0,0,0.2);
+        }
+
+        /* Base & Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Google Sans", Inter, MiSans, "Noto Sans SC", "LINE Seed JP", "Noto Sans JP", sans-serif;
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-background);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.5px; }
+        p { line-height: 1.6; }
+
+        /* Expressive Animations */
+        @keyframes slideFadeIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .screen {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            animation: slideFadeIn 0.6s cubic-bezier(0.2, 0, 0, 1) forwards;
+        }
+
+        .screen.active { display: flex; }
+
+        /* Header / Nav */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--md-sys-color-background-alpha);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .logo-area { 
+            display: flex; align-items: center; gap: 12px; cursor: pointer;
+            padding: 4px 8px; border-radius: 24px; transition: background 0.2s;
+            position: relative; overflow: hidden;
+        }
+        .logo-area:hover { background: var(--md-sys-color-surface-variant-alpha); }
+
+        .logo-img {
+            width: 40px; height: 40px; border-radius: 50%;
+            object-fit: cover; border: 2px solid var(--md-sys-color-primary-container);
+            background-color: var(--md-sys-color-surface);
+        }
+
+        .icon-btn {
+            background: var(--md-sys-color-surface-variant);
+            color: var(--md-sys-color-on-surface-variant);
+            border: none; width: 48px; height: 48px; border-radius: 24px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+
+        .icon-btn:hover {
+            background: var(--md-sys-color-outline); color: var(--md-sys-color-surface);
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute; border-radius: 50%; transform: scale(0);
+            animation: ripple-animation 0.6s linear; pointer-events: none;
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        [data-theme="light"] .ripple { background-color: rgba(0, 0, 0, 0.1); }
+        @keyframes ripple-animation { to { transform: scale(4); opacity: 0; } }
+
+        /* Home Screen */
+        .hero-title {
+            font-size: 2.5rem; text-align: center; margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--md-sys-color-primary), #6B8BFF);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem; text-align: center; color: var(--md-sys-color-on-surface-variant);
+            margin-bottom: 48px; max-width: 500px;
+        }
+
+        .btn-primary {
+            background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
+            border: none; padding: 20px 48px; border-radius: 32px;
+            font-size: 1.25rem; font-weight: 700; cursor: pointer;
+            position: relative; overflow: hidden; box-shadow: var(--md-sys-elevation-3);
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .btn-primary:active { transform: scale(0.96); box-shadow: var(--md-sys-elevation-1); }
+
+        /* Quiz Screen */
+        .progress-bar {
+            width: 100%; height: 8px; background: var(--md-sys-color-surface-variant);
+            border-radius: 4px; margin-bottom: 32px; overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%; background: var(--md-sys-color-primary);
+            width: 0%; transition: width 0.4s cubic-bezier(0.2, 0, 0, 1); border-radius: 4px;
+        }
+
+        .question-card {
+            background: var(--md-sys-color-surface); border-radius: 32px; padding: 32px;
+            width: 100%; box-shadow: var(--md-sys-elevation-1); text-align: center;
+            margin-bottom: 32px; border: 1px solid var(--md-sys-color-outline-alpha);
+        }
+
+        .question-text { font-size: 1.5rem; margin-bottom: 8px; }
+
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 16px; width: 100%; }
+
+        .option-btn {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border: none; padding: 20px 24px; border-radius: 24px;
+            font-size: 1.1rem; font-weight: 500; text-align: left; cursor: pointer;
+            position: relative; overflow: hidden; transition: transform 0.2s ease, background 0.2s ease;
+            display: flex; align-items: center;
+        }
+
+        .option-btn:hover { filter: brightness(0.95); }
+        .option-btn:active { transform: scale(0.98); }
+
+        /* Quiz Navigation */
+        .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+        .nav-btn {
+            background: transparent; color: var(--md-sys-color-outline); border: none;
+            display: flex; align-items: center; gap: 4px; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; padding: 8px 12px; border-radius: 16px; transition: all 0.2s;
+        }
+
+        .nav-btn:hover { background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-on-surface-variant); }
+        .nav-btn.hidden { visibility: hidden; }
+
+        /* Result Screen */
+        .result-card {
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border-radius: 36px; padding: 40px 32px; width: 100%; text-align: center;
+            box-shadow: var(--md-sys-elevation-3); position: relative; overflow: hidden;
+        }
+
+        .result-subtitle {
+            font-size: 1rem; font-weight: 700; opacity: 0.8; margin-bottom: 8px;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        .result-song {
+            font-size: 3rem; font-weight: 700; margin-bottom: 24px; line-height: 1.2;
+            font-family: "LINE Seed JP", "Noto Sans JP", sans-serif;
+        }
+
+        .lyrics-box {
+            background: var(--md-sys-color-background-half);
+            padding: 24px; border-radius: 24px; margin-bottom: 24px;
+        }
+
+        .lyrics-jp {
+            font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;
+            font-family: "LINE Seed JP", "Noto Sans JP", sans-serif;
+        }
+        .lyrics-cn { font-size: 1rem; opacity: 0.9; }
+        .personality-summary { font-size: 1.1rem; line-height: 1.6; font-weight: 500; }
+
+        .action-buttons {
+            display: flex; flex-direction: column; gap: 16px; margin-top: 32px; width: 100%;
+        }
+
+        .btn-tonal {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border: none; padding: 16px 24px; border-radius: 24px; font-size: 1.1rem; font-weight: 700;
+            cursor: pointer; transition: transform 0.2s ease; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+        }
+        .btn-tonal:active { transform: scale(0.96); }
+
+        .btn-outlined {
+            background: transparent; color: var(--md-sys-color-on-background);
+            border: 2px solid var(--md-sys-color-outline); padding: 16px 24px;
+            border-radius: 24px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+            transition: transform 0.2s ease; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+        }
+        .btn-outlined:active { transform: scale(0.96); }
+
+        /* QR Code Toggle */
+        .qr-toggle-container {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+        }
+        .qr-toggle-label { font-size: 0.95rem; font-weight: 600; color: #FFF; opacity: 0.9; }
+        .m3-switch { position: relative; display: inline-block; width: 50px; height: 30px; }
+        .m3-switch input { opacity: 0; width: 0; height: 0; }
+        .m3-slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255,255,255,0.3); transition: .4s;
+            border-radius: 30px; border: 2px solid rgba(255,255,255,0.5);
+        }
+        .m3-slider:before {
+            position: absolute; content: ""; height: 16px; width: 16px;
+            left: 5px; bottom: 5px; background-color: rgba(255,255,255,0.8);
+            transition: .4s; border-radius: 50%;
+        }
+        .m3-switch input:checked + .m3-slider {
+            background-color: var(--md-sys-color-primary); border-color: var(--md-sys-color-primary);
+        }
+        .m3-switch input:checked + .m3-slider:before {
+            transform: translateX(20px); background-color: var(--md-sys-color-on-primary);
+            height: 22px; width: 22px; left: 2px; bottom: 2px;
+        }
+
+        /* Share Modal & Preview */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1000;
+            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            display: flex; flex-direction: column; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .modal-top-bar {
+            display: flex; justify-content: space-between; padding: 16px 24px; width: 100%;
+        }
+
+        .preview-container {
+            flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 24px 24px 24px;
+            position: relative; overflow: hidden;
+        }
+
+        .preview-img {
+            max-width: 100%; max-height: 100%; border-radius: 24px; box-shadow: var(--md-sys-elevation-3);
+            object-fit: contain; transition: opacity 0.3s ease; opacity: 0;
+        }
+
+        .loading-text {
+            position: absolute; font-size: 1.2rem; font-weight: 700; color: #FFF;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5); animation: pulse 1.5s infinite;
+        }
+        
+        .modal-actions {
+            padding: 0 24px 32px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        }
+
+        .download-fab {
+            background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
+            border: none; padding: 16px 24px; border-radius: 24px; font-size: 1.1rem; font-weight: 700;
+            cursor: pointer; box-shadow: 0px 8px 16px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 8px;
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .download-fab:active { transform: scale(0.92); }
+
+        /* Hidden Share Card (For 4K Canvas Rendering) */
+        .share-card-hidden {
+            position: fixed; top: -9999px; left: -9999px; z-index: -100;
+            width: 1080px; height: 1920px; /* Base 1080p, scale x2 = 4K */
+            background: var(--md-sys-color-background); color: var(--md-sys-color-on-background);
+            display: flex; flex-direction: column; padding: 80px; box-sizing: border-box;
+            font-family: "Google Sans", Inter, "Noto Sans SC", "LINE Seed JP", sans-serif;
+            overflow: hidden;
+        }
+
+        /* Expressive M3 Blobs in Share Card Background */
+        .share-blob-1 {
+            position: absolute; top: -10%; left: -10%; width: 800px; height: 800px;
+            background: var(--md-sys-color-primary-container); opacity: 0.6;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; z-index: 0;
+        }
+        .share-blob-2 {
+            position: absolute; bottom: -5%; right: -20%; width: 900px; height: 900px;
+            background: var(--md-sys-color-secondary-container); opacity: 0.4;
+            border-radius: 60% 40% 30% 70% / 50% 40% 60% 50%; z-index: 0;
+        }
+
+        .share-content-wrap {
+            position: relative; z-index: 10; display: flex; flex-direction: column; height: 100%;
+        }
+
+        .share-header { display: flex; align-items: center; gap: 24px; margin-bottom: auto; }
+        .share-logo {
+            width: 120px; height: 120px; border-radius: 50%;
+            border: 6px solid var(--md-sys-color-primary); background: #FFF; object-fit: cover;
+        }
+        .share-h-text { font-size: 3rem; font-weight: 700; color: var(--md-sys-color-primary); }
+
+        .share-main { margin: auto 0; }
+        .share-sub { font-size: 2.5rem; font-weight: 700; opacity: 0.8; letter-spacing: 4px; margin-bottom: 24px; }
+        .share-song { font-size: 8.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 64px; font-family: "LINE Seed JP", sans-serif; }
+        
+        .share-box {
+            background: var(--md-sys-color-surface-variant-alpha);
+            padding: 64px; border-radius: 64px; margin-bottom: 48px;
+            border: 2px solid var(--md-sys-color-outline-alpha);
+        }
+        .share-jp { font-size: 3.5rem; font-weight: 700; margin-bottom: 32px; font-family: "LINE Seed JP", sans-serif; }
+        .share-cn { font-size: 2.8rem; opacity: 0.9; }
+        .share-summary { font-size: 3rem; line-height: 1.6; font-weight: 500; }
+
+        .share-footer-wrap {
+            display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto;
+        }
+        .share-footer-text { font-size: 2rem; font-weight: 600; opacity: 0.6; }
+        
+        /* Themed QR Box */
+        .share-qr-box { 
+            display: flex; align-items: center; gap: 20px; 
+            padding: 16px; border-radius: 24px; box-shadow: var(--md-sys-elevation-3); 
+        }
+        [data-theme="light"] .share-qr-box {
+            background: #C3F4EF; /* primary-container */
+            color: #00201E; /* on-primary-container */
+        }
+        [data-theme="dark"] .share-qr-box {
+            background: #79F3E8; /* on-primary-container */
+            color: #00504B; /* primary-container */
+        }
+        .share-qr-img { width: 120px; height: 120px; border-radius: 8px; }
+        .share-qr-label { font-size: 1.5rem; font-weight: 700; line-height: 1.4; }
+
+        footer { padding: 32px 24px; text-align: center; margin-top: auto; }
+        .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+        .social-chip {
+            display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+            background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-on-surface-variant);
+            border-radius: 16px; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: all 0.2s ease;
+        }
+        .social-chip:hover { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+
+        /* Media Queries */
+        @media (min-width: 600px) {
+            .hero-title { font-size: 3.5rem; }
+            .question-text { font-size: 2rem; }
+            .option-btn { font-size: 1.25rem; padding: 24px 32px; }
+            .result-song { font-size: 4rem; }
+            .action-buttons { flex-direction: row; justify-content: center; }
+            .btn-tonal, .btn-outlined { width: auto; }
+            .modal-actions { justify-content: center; gap: 40px; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="logo-area" onclick="returnToStart(event)" title="回到主页">
+            <img src="https://test-27.btm-m.site/avatar.jpg" alt="DECO*27 Logo" class="logo-img" crossorigin="anonymous" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'50\' fill=\'%2339C5BB\'/></svg>'">
+            <h2 style="font-size: 1.2rem; font-weight: 700; letter-spacing: 0px;">DECO*27 Test</h2>
+        </div>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle Theme">
+            <span class="material-symbols-rounded" id="themeIcon">light_mode</span>
+        </button>
+    </header>
+
+    <!-- Start Screen -->
+    <main class="screen active" id="startScreen">
+        <h1 class="hero-title">你是哪一首<br>DECO*27 的歌曲</h1>
+        <p class="hero-subtitle">偏执、依赖、乐观还是破灭？完成 12 道直击心灵的测试题、寻找潜藏在你灵魂深处的那段旋律。</p>
+        <button class="btn-primary" onclick="startQuiz(event)">
+            开始测试 <span class="material-symbols-rounded">arrow_forward</span>
+        </button>
+    </main>
+
+    <!-- Quiz Screen -->
+    <main class="screen" id="quizScreen">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="question-card">
+            <div class="quiz-nav">
+                <button id="prevBtn" onclick="previousQuestion(event)" class="nav-btn hidden">
+                    <span class="material-symbols-rounded" style="font-size: 1.2rem;">arrow_back</span> 上一题
+                </button>
+                <div style="font-weight: 700; color: var(--md-sys-color-primary);" id="qNumber">Q1 / 12</div>
+            </div>
+            <h2 class="question-text" id="qText">题目加载中...</h2>
+        </div>
+        <div class="options-grid" id="optionsGrid"></div>
+    </main>
+
+    <!-- Result Screen -->
+    <main class="screen" id="resultScreen">
+        <div class="result-card">
+            <div class="result-subtitle">YOUR THEME SONG</div>
+            <div class="result-song" id="rSongTitle">愛言葉V</div>
+            <div class="lyrics-box">
+                <div class="lyrics-jp" id="rLyricsJp">何回だって想うから 何回だって歌うよ“39”</div>
+                <div class="lyrics-cn" id="rLyricsCn">无论多少次都会去想 无论多少次都会唱出“39”</div>
+            </div>
+            <div class="personality-summary" id="rSummary">
+                你是个充满感恩与爱意的人。无论遇到什么都会保持乐观的心态去面对未来。
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-tonal" onclick="openShareModal(event)">
+                <span class="material-symbols-rounded">imagesmode</span> 生成分享图
+            </button>
+            <button class="btn-tonal" id="copyBtn" onclick="copySongName(event)">
+                <span class="material-symbols-rounded">content_copy</span> 复制歌名
+            </button>
+            <button class="btn-outlined" onclick="restartQuiz(event)">
+                <span class="material-symbols-rounded">refresh</span> 重新测试
+            </button>
+        </div>
+    </main>
+
+    <!-- Hidden Share Card for 4K Canvas -->
+    <div class="share-card-hidden" id="shareTemplate">
+        <div class="share-blob-1"></div>
+        <div class="share-blob-2"></div>
+        <div class="share-content-wrap">
+            <div class="share-header">
+                <img src="https://test-27.btm-m.site/avatar.jpg" alt="DECO*27" class="share-logo" crossorigin="anonymous">
+                <div class="share-h-text">DECO*27 Personality Test</div>
+            </div>
+            <div class="share-main">
+                <div class="share-sub">YOUR THEME SONG</div>
+                <div class="share-song" id="sSongTitle"></div>
+                <div class="share-box">
+                    <div class="share-jp" id="sLyricsJp"></div>
+                    <div class="share-cn" id="sLyricsCn"></div>
+                </div>
+                <div class="share-summary" id="sSummary"></div>
+            </div>
+            <div class="share-footer-wrap">
+                <div class="share-footer-text">@DECO*27 性格测试</div>
+                <div class="share-qr-box" id="shareQrBox">
+                    <img id="shareQrImg" alt="QR" class="share-qr-img" crossorigin="anonymous">
+                    <div class="share-qr-label">扫码测测<br>你的专属属性</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal Preview -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal-top-bar">
+            <!-- Theme toggle specifically within modal -->
+            <button class="icon-btn" style="background: rgba(255,255,255,0.2); color: white;" onclick="toggleModalTheme(event)">
+                <span class="material-symbols-rounded" id="modalThemeIcon">light_mode</span>
+            </button>
+            <button class="icon-btn" style="background: rgba(255,255,255,0.2); color: white;" onclick="closeModal(event)">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+        
+        <div class="preview-container">
+            <div class="loading-text" id="loadingText">正在生成 4K 高清图...</div>
+            <img class="preview-img" id="previewImg" alt="Share Image">
+        </div>
+        
+        <div class="modal-actions">
+            <!-- Toggle for QR Code moved inside modal -->
+            <div class="qr-toggle-container">
+                <label class="m3-switch">
+                    <input type="checkbox" id="modalIncludeQr" checked onchange="updateQrCodeAndGenerate()">
+                    <span class="m3-slider"></span>
+                </label>
+                <span class="qr-toggle-label">包含二维码</span>
+            </div>
+            <button class="download-fab" onclick="downloadImage(event)">
+                <span class="material-symbols-rounded">download</span> 存入相册
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p style="color: var(--md-sys-color-outline); font-size: 0.9rem; font-weight: 500; line-height: 1.8;">
+            本网页为粉丝自制作品 (Fan-made)<br>
+            © DECO*27 © OTOIRO
+        </p>
+        <div class="social-links">
+            <a href="https://otoiro.co.jp" target="_blank" class="social-chip">Official Site</a>
+            <a href="https://www.youtube.com/@DECO27" target="_blank" class="social-chip">YouTube</a>
+            <a href="https://x.com/deco27" target="_blank" class="social-chip">X</a>
+            <a href="https://instagram.com/deco27_39" target="_blank" class="social-chip">Instagram</a>
+            <a href="https://space.bilibili.com/177291194/" target="_blank" class="social-chip">bilibili</a>
+        </div>
+    </footer>
+
+    <script>
+        // Ripple Effect Logic
+        function createRipple(event, element) {
+            const circle = document.createElement("span");
+            const diameter = Math.max(element.clientWidth, element.clientHeight);
+            const radius = diameter / 2;
+            
+            const rect = element.getBoundingClientRect();
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - rect.left - radius}px`;
+            circle.style.top = `${event.clientY - rect.top - radius}px`;
+            circle.classList.add("ripple");
+            
+            const existingRipple = element.querySelector('.ripple');
+            if (existingRipple) existingRipple.remove();
+            
+            element.appendChild(circle);
+            setTimeout(() => circle.remove(), 600);
+        }
+
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) { createRipple(e, this); });
+        });
+
+        // Theme Toggle Logic
+        const body = document.body;
+        const themeIcon = document.getElementById('themeIcon');
+        const modalThemeIcon = document.getElementById('modalThemeIcon');
+
+        function updateThemeIcons(theme) {
+            const icon = theme === 'dark' ? 'light_mode' : 'dark_mode';
+            themeIcon.textContent = icon;
+            modalThemeIcon.textContent = icon;
+        }
+
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            const newTheme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            updateThemeIcons(newTheme);
+        });
+
+        // Return to Start Screen Logic
+        function returnToStart(e) {
+            if(e) createRipple(e, e.currentTarget);
+            setTimeout(() => {
+                document.getElementById('quizScreen').classList.remove('active');
+                document.getElementById('resultScreen').classList.remove('active');
+                document.getElementById('startScreen').classList.add('active');
+                currentQuestion = 0;
+                scores = { positive: 0, yandere: 0, melancholic: 0, rebellious: 0 };
+                history = [];
+            }, 300);
+        }
+
+        // Quiz Data
+        const questions = [
+            {
+                q: "当你发现喜欢的人在和别人聊天时、你的第一反应是？",
+                opts: [
+                    { t: "笑着走过去加入他们", trait: "positive" },
+                    { t: "假装不在意、其实想冲过去打断", trait: "rebellious" },
+                    { t: "默默观察、心里发酸却不敢上前", trait: "melancholic" },
+                    { t: "脑内已经上演了十万字虐恋与囚禁小剧场", trait: "yandere" }
+                ]
+            },
+            {
+                q: "面对失败或挫折、你通常会怎么做？",
+                opts: [
+                    { t: "独自躲起来哭泣、觉得全是自己的错", trait: "melancholic" },
+                    { t: "告诉自己“明天会更好”并重新振作", trait: "positive" },
+                    { t: "把责任推给这个无聊的世界", trait: "rebellious" },
+                    { t: "疯狂向依赖的人索取安慰", trait: "yandere" }
+                ]
+            },
+            {
+                q: "爱情对你来说、更像是什么？",
+                opts: [
+                    { t: "必须完全占有且容不得沙子的易碎品", trait: "yandere" },
+                    { t: "一场充满刺激与试探的心理博弈", trait: "rebellious" },
+                    { t: "互相救赎与依靠的避风港", trait: "positive" },
+                    { t: "一场总是不可避免会受伤的消耗战", trait: "melancholic" }
+                ]
+            },
+            {
+                q: "深夜睡不着的时候、你最常思考什么？",
+                opts: [
+                    { t: "人生与自我存在的真正意义", trait: "rebellious" },
+                    { t: "明天要吃什么好吃的", trait: "positive" },
+                    { t: "如果能永远和喜欢的人绑在一起会怎样", trait: "yandere" },
+                    { t: "过去犯下的那些无法挽回的错误", trait: "melancholic" }
+                ]
+            },
+            {
+                q: "你的内心独白更接近以下哪句？",
+                opts: [
+                    { t: "“只要大家都能开心就好啦”", trait: "positive" },
+                    { t: "“好累啊、什么时候才能结束这一切”", trait: "melancholic" },
+                    { t: "“我要让你们看看我真正的样子”", trait: "rebellious" },
+                    { t: "“你的眼里只能看着我一个人”", trait: "yandere" }
+                ]
+            },
+            {
+                q: "如果可以拥有超能力、你希望是？",
+                opts: [
+                    { t: "治愈一切悲伤与痛苦的力量", trait: "positive" },
+                    { t: "读心术、想彻底看透他真正在想什么", trait: "yandere" },
+                    { t: "让所有虚伪与讨厌的人瞬间消失", trait: "rebellious" },
+                    { t: "时光倒流、回到过去弥补遗憾", trait: "melancholic" }
+                ]
+            },
+            {
+                q: "别人对你的第一印象通常是？",
+                opts: [
+                    { t: "开朗阳光、很容易相处的好人", trait: "positive" },
+                    { t: "热情到让人偶尔觉得有点透不过气", trait: "yandere" },
+                    { t: "温柔安静但似乎很容易受伤", trait: "melancholic" },
+                    { t: "有点高冷或特立独行难以接近", trait: "rebellious" }
+                ]
+            },
+            {
+                q: "在一段亲密关系中、你最害怕失去什么？",
+                opts: [
+                    { t: "自己独立的空间与坚守的自尊", trait: "rebellious" },
+                    { t: "对方百分之百的关注与毫无保留的爱", trait: "yandere" },
+                    { t: "彼此之间最根本的信任", trait: "positive" },
+                    { t: "曾经共同拥有的美好回忆", trait: "melancholic" }
+                ]
+            },
+            {
+                q: "听到哪种话会让你瞬间破防？",
+                opts: [
+                    { t: "“你这人怎么总是这么无趣”", trait: "rebellious" },
+                    { t: "“其实你已经做得很努力了”", trait: "melancholic" },
+                    { t: "“放心吧我会永远陪在你身边”", trait: "positive" },
+                    { t: "“你的爱让我觉得太沉重了”", trait: "yandere" }
+                ]
+            },
+            {
+                q: "如果你的生活是一部电影、它会属于什么类型？",
+                opts: [
+                    { t: "带有悬疑色彩的心理惊悚剧", trait: "yandere" },
+                    { t: "反抗残酷命运的热血动作片", trait: "rebellious" },
+                    { t: "充满欢笑与羁绊的青春喜剧", trait: "positive" },
+                    { t: "带有浓重遗憾与泪水的文艺片", trait: "melancholic" }
+                ]
+            },
+            {
+                q: "面对无法改变的遗憾、你会？",
+                opts: [
+                    { t: "表面装作无所谓、心底却暗自较劲", trait: "rebellious" },
+                    { t: "沉溺在回忆中无法自拔", trait: "melancholic" },
+                    { t: "妄想用偏激的手段去强行改变现状", trait: "yandere" },
+                    { t: "接受残缺并带着它继续前行", trait: "positive" }
+                ]
+            },
+            {
+                q: "对你而言、音乐的作用是？",
+                opts: [
+                    { t: "填补内心深处的空虚与寂寞", trait: "melancholic" },
+                    { t: "对抗这个无聊虚伪世界的强大武器", trait: "rebellious" },
+                    { t: "给予我重新向前奔跑的动力与勇气", trait: "positive" },
+                    { t: "宣泄那些无法对人诉说的阴暗情绪", trait: "yandere" }
+                ]
+            }
+        ];
+
+        // Song Data (No Chinese Commas)
+        const songData = {
+            positive: [
+                { name: "愛言葉V", jp: "何回だって想うから 何回だって歌うよ“39”", cn: "无论多少次都会去想 无论多少次都会唱出“39”", summary: "你是个充满感恩与爱意的人。无论遇到什么都会保持乐观的心态去面对未来。" },
+                { name: "愛言葉Ⅳ", jp: "君のいない未来考えらんないよ これから先も二人がいいじゃん", cn: "无法想象没有你的未来 今后的日子也是我们两人在一起比较好吧", summary: "你对陪伴有着深刻的眷恋。满怀感激地面对过往并无比憧憬有彼此的未来。" },
+                { name: "愛言葉Ⅲ", jp: "僕ら“II”を嫌って “I”に戻って 何回だって 間違ってきたよ", cn: "我们厌恶着“II” 回到了“I” 无论多少次 都不断犯着错", summary: "你深知关系中的曲折与不易。在一次次重蹈覆辙后依然愿意对那个人说声谢谢。" },
+                { name: "Journey", jp: "悩みながらだって大丈夫 立ち止まったって大丈夫", cn: "即使带着烦恼也没关系 即使停下脚步也没关系", summary: "你是他人前行路上的绝佳伙伴。总能用温柔与包容陪伴大家度过漫长旅途。" },
+                { name: "ポジティブ・パレード", jp: "終わらない夜は星と踊って話そう ツラいときも光はずっと側に", cn: "在无尽的夜晚与星辰共舞交谈吧 哪怕痛苦时光明也会一直陪伴在侧", summary: "你宛如游行队伍中永不疲倦的旗手。总是散发着光芒去扫除所有的阴霾。" },
+                { name: "8月31日", jp: "おめでとう 君が生まれた今日が大好き", cn: "恭喜 最喜欢你出生的今天了", summary: "你的爱意纯粹且毫无保留。只要看到对方存在于这个世界上就觉得无比幸福。" },
+                { name: "ゆめゆめ", jp: "ハロー また出会えたら サヨナラ 言う前にさ アリガトウ 伝えるよ", cn: "你好 若是能再次相遇 在说出再见之前 会向你传达感谢的哦", summary: "你是个温柔且懂得珍惜的人。即便知道美好的事物终将消逝也会微笑着道别。" }
+            ],
+            yandere: [
+                { name: "ヴァンパイア", jp: "あたしヴァンパイア いいの？吸っちゃっていいの？", cn: "我是吸血鬼 可以吗？吸取你的全部也可以吗？", summary: "你的爱极具侵略性与诱惑力。喜欢试探底线享受将对方吞噬殆尽的快感。" },
+                { name: "毒占欲", jp: "あの子のすべては僕のもの キスをしたり 添い寝をしたり その先だって", cn: "那个孩子的一切都是属于我的 亲吻也好 陪睡也好 乃至更深的地步", summary: "你的占有欲强烈到了近乎偏执的程度。决不容许任何人染指你所珍视的事物。" },
+                { name: "おじゃま虫", jp: "ねえ「好き」って言って 忘れないように 君以外はいらないから", cn: "呐快说「喜欢我」 为了不让我忘记 除了你我谁都不需要", summary: "你在感情中有些粘人且直率。喜欢通过不断确认对方的心意来获得十足的安全感。" },
+                { name: "甘宿り", jp: "目撃者は キミとアタシの二人だ 初めてのキス 甘色", cn: "目击者 只有你我两人 初吻 甜蜜的颜色", summary: "你向往着纯粹且带有一点小确幸的浪漫。希望能与喜欢的人共享隐秘的甜蜜时光。" },
+                { name: "依存香炉", jp: "ココロロックオン依存香炉 ダメを否定しない ハグの温度", cn: "内心锁定依赖香炉 不去否定那些不堪 拥抱的温度", summary: "你在关系中倾向于互相依赖。认为只要彼此被需要哪怕是共同坠落也无妨。" },
+                { name: "モニタリング", jp: "ねえあたし知ってるよ きみがひとり“XX”してるの知ってるよ", cn: "呐我是知道的哦 知道你独自一人在做“XX”哦", summary: "你的爱带有强烈的监视感。希望掌控对方的一切不容许任何私密空间存在。" },
+                { name: "モニタリング (Best Friend Remix)", jp: "ねえあたし知ってるよ きみがひとり“涙”してるの知ってるよ", cn: "呐我是知道的哦 知道你独自一人在落泪哦", summary: "你是他人坚实的后盾。总能敏锐察觉到重要之人的脆弱并给予强势的安慰。" },
+                { name: "ストリーミングハート", jp: "アイマイにしたいのさ 好きでいたって 歪んでく内声", cn: "想要保持暧昧不清啊 即使喜欢 内心的声音也会渐渐扭曲", summary: "你有着强烈的自我防卫机制。因为害怕受伤所以宁愿把一切感情都模糊处理。" },
+                { name: "アンドロイドガール", jp: "何度愛を再起動したって ちょっとだって変われなどしないよ", cn: "无论将爱重启多少次 都不曾有一丝一毫的改变哦", summary: "你在感情中容易产生强烈的被背叛感。即便重新开始也难以抹去内心的深刻伤痕。" },
+                { name: "エゴママ", jp: "愛or 愛 選ぶよ 僕かあなたか 「はい、じゃあ選んでよ」 その眼で", cn: "爱或爱 做出选择吧 是我还是你 「好的 那就选吧」 用那双眼睛", summary: "你是一个爱情中的极致利己主义者。在博弈中总是试图掌握绝对的主动权。" }
+            ],
+            melancholic: [
+                { name: "愛迷エレジー (Reloaded)", jp: "何度も迷うんだろう 何度でも溺れるだろう", cn: "会迷惘无数次的吧 会沉溺无数次的吧", summary: "你的内心深处藏着易碎的敏感。在爱与迷惘的边界中总是容易找不到前行的方向。" },
+                { name: "弱虫モンブラン (Reloaded)", jp: "本当だって良いと思えないの あたしはまだ弱い虫？", cn: "觉得即使是真的也没关系吗 我难道还是个胆小鬼？", summary: "你在感情中容易感到自卑。即使受伤也难以彻底斩断残存的留恋。" },
+                { name: "マネキン", jp: "恋しちゃっていこう 何度泣いても離れない", cn: "去恋爱吧 无论哭泣多少次都不愿分离", summary: "你体会过深深的丧失感。仿佛失去了灵魂却依然想要强行维持那份虚无的爱意。" },
+                { name: "ジレンマ", jp: "あたしだけが好きだなんてきっついな きみの忘れ方 あとで送っといて", cn: "只有我一个人单相思真是痛苦啊 忘记你的方法 稍后发送给我吧", summary: "你容易陷入进退两难的困境。即便被伤害也无法干脆利落地学会放手。" },
+                { name: "ネオネオン", jp: "こんなことならホントのことを言えばよかった", cn: "早知如此要是说出真心话就好了", summary: "你常常为了维持表面的和平而撒谎。最终却只能在霓虹灯下独自吞咽无尽的悔恨。" },
+                { name: "音偽バナシ", jp: "嘘になってしまえばいい 君が零した涙とサヨナラが", cn: "全都变成谎言就好了 你落下的眼泪以及那句再见", summary: "你的内心深处非常念旧且抗拒离别。总是妄图在虚构的童话里寻回失去的昨日。" },
+                { name: "大掃除", jp: "今夜僕は片付けるよ 明日を迎えるための大掃除", cn: "今夜我就来清理干净吧 为了迎接明天而进行的大扫除", summary: "你有着强烈的断舍离决心。为了走向更好的未来愿意强忍阵痛去割舍痛苦的过往。" },
+                { name: "needLe", jp: "君を刺すその針は 私が奪ってあげるから", cn: "那根刺痛你的针 就由我来为你拔除吧", summary: "你拥有极强的共情能力和牺牲精神。看不得别人受苦总是试图成为悲剧的拯救者。" },
+                { name: "シンデレラ", jp: "だっだっだ 大好きは もっと可愛くなって 言いたいのに", cn: "哒哒哒 最喜欢你这句话 明明想变得更加可爱之后 再对你说的", summary: "你在心上人面前容易变得缺乏自信。总想着再完美一点却往往无奈错失良机。" }
+            ],
+            rebellious: [
+                { name: "テレパシ", jp: "気付いてよ 履修してよ あたしのこと とんとん", cn: "快察觉到啦 快点修习关于我的一切啦 咚咚", summary: "你渴望被理解却又经常口是心非。对待感情有着一点无法坦率的别扭和傲娇。" },
+                { name: "ハオ", jp: "好きの需要と供給の寒暖差 また風邪っぴきさん", cn: "喜欢的需求与供给带来的温差 又要变成感冒病号了", summary: "你在爱里总是贪得无厌。想要更多的偏爱却也容易因为对方的反应而患得患失。" },
+                { name: "ブループラネット", jp: "響けオゥイェイ 廻り出すブループラネット", cn: "响彻吧OhYeah 旋转起来的苍蓝星球", summary: "你是一个不断突破自我的绝对挑战者。无论过去还是现在你始终向着最前线全力奔跑。" },
+                { name: "シンセカイ案内所", jp: "もういっそ もういっそ 二人で終わってみませんか？", cn: "干脆不如 干脆不如 我们两人就此结束如何？", summary: "你对现实世界怀有些许倦怠感。偶尔会萌生想要逃离一切重开人生的破灭念头。" },
+                { name: "乙女解剖", jp: "乙女解剖であそぼうよ ドキドキしたいじゃんか誰だって", cn: "来玩少女解剖吧 无论谁都想要体验心跳加速的感觉不是吗", summary: "你对未知的刺激充满探究欲。习惯用轻浮的态度去掩饰内心对亲密关系的极度渴望。" },
+                { name: "ヒバナ", jp: "終わんない愛を抱いていたくないの もっとちゃんと不安にしてよ", cn: "不想紧抱着永不终结的爱 请让我感到更加切实的焦躁不安吧", summary: "你有着反叛与追求刺激的烈焰灵魂。比起平淡无奇的虚假安稳你更想要激烈的碰撞。" },
+                { name: "妄想感傷代償連盟", jp: "行き場のない愚者のメロディー 再挑戦・転生・テレポーテーション", cn: "无处可去的愚者旋律 再次挑战·转生·瞬间移动", summary: "你总是在理想与现实的落差中痛苦挣扎。经常在自我欺骗与伤感中轮回寻找着出路。" },
+                { name: "いいや", jp: "もうなんだっていいや もうどうだっていいや", cn: "怎样都无所谓了 怎样都随便了", summary: "你在彻底失望后会变得极度冷酷无情。一旦心死就会毫不留情地斩断所有的繁杂联系。" },
+                { name: "リバーシブル・キャンペーン", jp: "二度と触れない愛が ギュッてギュッて締め付ける", cn: "再也无法触及的爱 紧紧地紧紧地勒住我", summary: "你习惯用口是心非的言语来保护自己。总是在非黑即白的纠结中掩饰内心的真正需求。" },
+                { name: "ゴーストルール", jp: "どうだっていい言を 嘘って吐いて戻れない", cn: "将无关紧要的话语 当作谎言吐出便再也无法回头", summary: "你害怕真实的自己不被世人所接受。于是用无数谎言将自己伪装成了一具空洞的幽灵。" }
+            ]
+        };
+
+        let currentQuestion = 0;
+        let scores = { positive: 0, yandere: 0, melancholic: 0, rebellious: 0 };
+        let history = [];
+
+        function startQuiz(e) {
+            createRipple(e, e.currentTarget);
+            setTimeout(() => {
+                document.getElementById('startScreen').classList.remove('active');
+                document.getElementById('quizScreen').classList.add('active');
+                currentQuestion = 0;
+                scores = { positive: 0, yandere: 0, melancholic: 0, rebellious: 0 };
+                history = [];
+                renderQuestion();
+            }, 300);
+        }
+
+        function renderQuestion() {
+            if (currentQuestion >= questions.length) { calculateResult(); return; }
+            const q = questions[currentQuestion];
+            document.getElementById('qNumber').textContent = `Q${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('qText').textContent = q.q;
+            
+            const prevBtn = document.getElementById('prevBtn');
+            currentQuestion > 0 ? prevBtn.classList.remove('hidden') : prevBtn.classList.add('hidden');
+
+            document.getElementById('progressFill').style.width = `${((currentQuestion) / questions.length) * 100}%`;
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.innerHTML = '';
+
+            let opts = [...q.opts].sort(() => Math.random() - 0.5);
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn'; btn.textContent = opt.t;
+                btn.onclick = (e) => selectOption(e, opt.trait);
+                optionsGrid.appendChild(btn);
+            });
+            
+            const qs = document.getElementById('quizScreen');
+            qs.style.animation = 'none'; qs.offsetHeight; qs.style.animation = 'slideFadeIn 0.4s cubic-bezier(0.2, 0, 0, 1) forwards';
+        }
+
+        function previousQuestion(e) {
+            if (currentQuestion > 0) {
+                createRipple(e, e.currentTarget);
+                const lastTrait = history.pop(); scores[lastTrait]--; currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function selectOption(e, trait) {
+            createRipple(e, e.currentTarget);
+            scores[trait]++; history.push(trait); currentQuestion++;
+            document.querySelectorAll('.option-btn').forEach(b => b.style.pointerEvents = 'none');
+            setTimeout(() => renderQuestion(), 350);
+        }
+
+        function strictCleanString(str) { return str.replace(/，/g, ' ').replace(/,/g, ' '); }
+
+        function calculateResult() {
+            let dominant = 'positive'; let maxScore = -1;
+            for (const [trait, score] of Object.entries(scores)) {
+                if (score > maxScore) { maxScore = score; dominant = trait; }
+            }
+
+            const candidateSongs = songData[dominant];
+            const res = candidateSongs[Math.floor(Math.random() * candidateSongs.length)];
+
+            document.getElementById('rSongTitle').textContent = res.name;
+            document.getElementById('rLyricsJp').textContent = res.jp;
+            document.getElementById('rLyricsCn').textContent = strictCleanString(res.cn);
+            document.getElementById('rSummary').textContent = strictCleanString(res.summary);
+
+            document.getElementById('quizScreen').classList.remove('active');
+            document.getElementById('resultScreen').classList.add('active');
+        }
+
+        function restartQuiz(e) {
+            createRipple(e, e.currentTarget);
+            setTimeout(() => {
+                document.getElementById('resultScreen').classList.remove('active');
+                document.getElementById('startScreen').classList.add('active');
+            }, 300);
+        }
+
+        /* ----- Feature 1: Copy Song Name ----- */
+        function copySongName(e) {
+            const btn = e.currentTarget;
+            const songName = document.getElementById('rSongTitle').textContent;
+            
+            // Create temporary textarea for mobile compatibility
+            const textarea = document.createElement('textarea');
+            textarea.value = songName;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            // UI Feedback
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-rounded">check</span> 复制成功！';
+            btn.style.backgroundColor = "var(--md-sys-color-primary)";
+            btn.style.color = "var(--md-sys-color-on-primary)";
+            
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.backgroundColor = "";
+                btn.style.color = "";
+            }, 2000);
+        }
+
+        /* ----- Feature 2: 4K Share Image Generation with Dynamic QR Colors ----- */
+        function openShareModal(e) {
+            // Populate hidden card
+            document.getElementById('sSongTitle').textContent = document.getElementById('rSongTitle').textContent;
+            document.getElementById('sLyricsJp').textContent = document.getElementById('rLyricsJp').textContent;
+            document.getElementById('sLyricsCn').textContent = document.getElementById('rLyricsCn').textContent;
+            document.getElementById('sSummary').textContent = document.getElementById('rSummary').textContent;
+
+            // Show Modal
+            const modal = document.getElementById('shareModal');
+            modal.classList.add('active');
+            
+            updateQrCodeAndGenerate();
+        }
+
+        function updateQrCodeAndGenerate() {
+            const previewImg = document.getElementById('previewImg');
+            const loadingText = document.getElementById('loadingText');
+            
+            previewImg.style.opacity = '0.5';
+            loadingText.style.display = 'block';
+
+            const includeQr = document.getElementById('modalIncludeQr').checked;
+            document.getElementById('shareQrBox').style.display = includeQr ? 'flex' : 'none';
+
+            if (!includeQr) {
+                // If no QR code is needed, just generate directly
+                generateCanvasImage();
+                return;
+            }
+
+            // QR Color Dynamic Generation logic based on Theme
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            
+            // Ensure contrast for scanning:
+            // Light Theme: Dark text (00201E) on light cyan background (C3F4EF)
+            // Dark Theme: Very dark cyan text (00504B) on bright cyan background (79F3E8) 
+            const qrColor = isDark ? '00504B' : '00201E';
+            const qrBgColor = isDark ? '79F3E8' : 'C3F4EF';
+            
+            const qrImg = document.getElementById('shareQrImg');
+            const newSrc = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://test-27.btm-m.site&color=${qrColor}&bgcolor=${qrBgColor}`;
+
+            // Wait for new QR code image to fully load before capturing the canvas
+            if (qrImg.src === newSrc && qrImg.complete) {
+                generateCanvasImage();
+            } else {
+                qrImg.onload = () => {
+                    qrImg.onload = null; // Clean up
+                    generateCanvasImage();
+                };
+                qrImg.src = newSrc;
+            }
+        }
+
+        async function generateCanvasImage() {
+            const shareCard = document.getElementById('shareTemplate');
+            const previewImg = document.getElementById('previewImg');
+            const loadingText = document.getElementById('loadingText');
+
+            try {
+                // html2canvas config: scale 2 gives 2160x3840 (4K vertical)
+                const canvas = await html2canvas(shareCard, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: getComputedStyle(document.body).getPropertyValue('--md-sys-color-background').trim()
+                });
+                
+                previewImg.src = canvas.toDataURL('image/png');
+                previewImg.style.opacity = '1';
+                loadingText.style.display = 'none';
+            } catch (error) {
+                console.error("生成图片失败", error);
+                loadingText.textContent = "图片生成失败，请重试";
+            }
+        }
+
+        function closeModal(e) {
+            document.getElementById('shareModal').classList.remove('active');
+            document.getElementById('previewImg').src = '';
+        }
+
+        function toggleModalTheme(e) {
+            // Switch global theme
+            const newTheme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            updateThemeIcons(newTheme);
+
+            // Re-render image with new theme, and wait for new themed QR Code to load
+            document.getElementById('loadingText').textContent = "正在切换并重新生成...";
+            
+            // Allow DOM to apply CSS variables before capturing
+            setTimeout(() => {
+                updateQrCodeAndGenerate();
+            }, 100);
+        }
+
+        function downloadImage(e) {
+            createRipple(e, e.currentTarget);
+            const previewImg = document.getElementById('previewImg');
+            if(!previewImg.src) return;
+
+            const link = document.createElement('a');
+            link.download = `DECO27_测试结果_${document.getElementById('rSongTitle').textContent}.png`;
+            link.href = previewImg.src;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
